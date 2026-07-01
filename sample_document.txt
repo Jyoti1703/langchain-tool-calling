@@ -1,0 +1,76 @@
+
+# Introduction to LangChain
+
+## What is LangChain?
+
+LangChain is an open-source framework designed to simplify the development of applications powered 
+by large language models. It provides a set of tools, components, and interfaces that make it easier 
+to build complex AI-driven workflows.
+
+The main components of LangChain are models, prompts, chains, agents, tools, memory, and retrievers. 
+Each component serves a distinct purpose and can be combined to build powerful applications.
+
+## Models and Prompts
+
+Models are the core of any LangChain application. LangChain supports chat models and language models. 
+Chat models accept a list of messages and return a message as output. Language models take a string 
+as input and return a string as output.
+
+Prompts are templates that structure the input sent to a model. A prompt template accepts variables 
+and formats them into a complete message before passing it to the model. LangChain provides 
+ChatPromptTemplate for chat models and PromptTemplate for language models.
+
+## Chains
+
+Chains connect multiple components into a pipeline. A simple chain passes user input through a prompt 
+template, sends the result to a model, and parses the output. LangChain Expression Language, also 
+known as LCEL, uses the pipe operator to connect components in sequence.
+
+## Agents and Tools
+
+Agents are systems that use a language model to decide which actions to take. Unlike chains, agents 
+do not follow a fixed path. They reason about the user's question, select a tool if needed, observe 
+the result, and repeat until they produce a final answer. Agents are built using 
+create_tool_calling_agent and managed by AgentExecutor.
+
+Tools are functions that extend what a language model can do. Each tool has a name, a description, 
+and a function that runs when the tool is called. The description is critical because the agent reads 
+it to decide when to use the tool. Tools can be created using the @tool decorator or imported from 
+LangChain's community packages.
+
+## Retrieval-Augmented Generation (RAG)
+
+Retrieval-Augmented Generation, commonly called RAG, is a technique that improves the accuracy of 
+language model responses by providing relevant context at query time. A RAG pipeline loads documents, 
+splits them into chunks, converts the chunks into vector embeddings, stores them in a vector store, 
+and retrieves the most relevant chunks when a question is asked.
+
+## Vector Stores and Embeddings
+
+Vector stores are databases designed to store and search embeddings. FAISS is a popular open-source 
+vector store that runs locally and supports fast similarity search. Embeddings are numerical 
+representations of text that capture semantic meaning. Texts with similar meanings produce vectors 
+that are close together in the embedding space, which makes semantic search possible.
+
+## Document Loaders and Text Splitters
+
+Document loaders read files and convert them into Document objects that LangChain can process. 
+TextLoader reads plain text files. All loaders return a list of Document objects, each containing 
+the text content and metadata such as the source file path.
+
+Text splitters divide documents into smaller chunks before embedding. RecursiveCharacterTextSplitter 
+splits text using a hierarchy of separators, starting with paragraph breaks, then line breaks, then 
+spaces. The chunk_size parameter controls the maximum number of characters per chunk, and 
+chunk_overlap ensures that context at boundaries is not lost between consecutive chunks.
+
+## LangChain Hub
+
+LangChain Hub is a repository of pre-built prompt templates that can be pulled and used directly 
+in applications. The prompt hwchase17/openai-functions-agent is designed for agents that use 
+OpenAI function calling, which makes tool selection more structured and reliable.
+
+## Memory
+
+Memory allows a chain or agent to retain information across multiple interactions. Without memory, 
+each call to the model is independent and the model has no knowledge of previous messages. LangChain 
+provides several memory types, including buffer memory, summary memory, and entity memory.

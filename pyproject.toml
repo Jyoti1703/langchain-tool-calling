@@ -1,0 +1,19 @@
+[project]
+name = "intelligent-langchain-agent-with-rag"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "ddgs>=9.14.4",
+    "dotenv>=0.9.9",
+    "duckduckgo-search>=8.1.1",
+    "faiss-cpu>=1.14.3",
+    "ipykernel>=7.3.0",
+    "langchain>=1.3.11",
+    "langchain-community>=0.4.2",
+    "langchain-core>=1.4.8",
+    "langchain-openai>=1.3.3",
+    "langchain-text-splitters>=1.1.2",
+    "openai>=2.44.0",
+]
